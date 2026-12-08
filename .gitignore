@@ -1,0 +1,26 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Local data and generated artifacts
+data/
+datasets/
+videos/
+workspaces/
+outputs/
+trajectories/
+checkpoints/
+*.mp4
+*.mkv
+*.avi
+*.safetensors
+*.pt
+*.pth
