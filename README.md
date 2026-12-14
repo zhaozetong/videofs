@@ -19,14 +19,11 @@
 
 ## Abstract
 
-VideoFS turns a long video into a question-independent plain-text workspace and
-lets a multimodal language-model agent investigate that workspace with ordinary
-file operations. The agent searches and reads timestamped captions first, then
-checks source frames only when the text is insufficient.
-
-This repository contains only the mainline method. It does not include retrieval
-ablations, shell access, SAM, experimental workspace layouts, or historical
-provider adapters.
+Answering a question about a long video can require connecting events minutes
+apart or reading a number that appears for just a second. **VideoFS** organizes
+the entire timeline into a searchable workspace of timestamped text files.
+A multimodal agent searches these files to locate relevant moments, then
+follows timestamps back to the original frames to verify visual details.
 
 <p align="center">
   <a href="docs/figures/motivation.png">
@@ -46,33 +43,40 @@ provider adapters.
   <strong>Figure 2. VideoFS Framework</strong>
 </p>
 
-The offline stage samples each one-minute segment uniformly, generates a visual
-caption, and writes the result into a searchable directory:
+### Offline workspace construction
+
+VideoFS builds one workspace per video and reuses it across questions.
+It samples frames uniformly across the video to create an overview, then
+generates a caption for each one-minute segment. Filenames identify time
+ranges, and timestamps within each file point to specific moments.
 
 ```text
 workspace/<video-id>/
 ├── metadata.txt
-├── overview.txt
+├── overview.txt               # whole-video summary
 ├── workspace.json
 ├── caption/
 │   ├── 00m00s-01m00s.txt
-│   └── ...
+│   ├── ...
+│   └── 17m00s-18m00s.txt
 ├── subtitle/                  # optional
-└── _cache/                    # per-question notes and compressed tool results
+└── _cache/                    # per-question cache
 ```
 
-The online agent has exactly six tools:
+### Online evidence search
 
-- `grep`
-- `read_file`
-- `read_files`
-- `browse_frames`
-- `inspect_frames`
-- `write_note`
+For each question, the agent decides what to search for, which files to read,
+and when to inspect the video. In Figure 2, the agent finds a caption about
+Jerry grabbing the cheese in `caption/17m00s-18m00s.txt` and checks the frames
+around `17:24`.
 
-No tool or model fallback is enabled implicitly. The reasoning model, caption
-model, endpoint protocol, and API-key environment variable are explicit command
-arguments.
+| Tool | Purpose |
+| --- | --- |
+| `grep` | Find matching lines in captions and subtitles. |
+| `read_file` | Read a file or a range of lines. |
+| `read_files` | Read up to five files together to follow an event across segments. |
+| `browse_frames` | Scan a time range to locate an event. |
+| `inspect_frames` | Examine high-resolution frames around a timestamp for fine details. |
 
 ## Installation
 
@@ -90,8 +94,7 @@ Evaluation adapters require PyArrow:
 pip install -e '.[evaluation]'
 ```
 
-Copy `.env.example` to `.env` and fill only the endpoints you use. Never commit
-`.env`.
+Copy `.env.example` to `.env` and set the API keys for your endpoints.
 
 ## Build a workspace
 
@@ -160,30 +163,16 @@ videofs eval-lvbench \
   --concurrency 4
 ```
 
-Concurrency counts videos; questions within each video run sequentially.
-Build a workspace for each video before evaluation. The evaluator does not
-build missing workspaces.
+Build a workspace for each video before evaluation. With `--concurrency 4`,
+the runner processes four videos in parallel and answers each video's questions
+in sequence.
 
-The runner saves one JSON file per question. Restarting the same command skips
-all existing records, including failed records. To retry a failed request,
-move its JSON file outside the output directory first, then rerun the command.
-Keep the moved record to preserve its error and usage history.
+Each question produces a JSON file with the answer, agent trace, and resource
+usage. `summary.json` reports accuracy, latency, token usage, and frame counts.
+Video-MME v2 also includes the official Group Score.
 
-See [evaluation details](docs/evaluation.md) for data layout, settings, and
-measurement definitions.
-
-Each record contains:
-
-- parsed and raw answers;
-- the complete model/tool trajectory, including failed attempts;
-- wall-clock online inference latency measured with a monotonic clock;
-- prompt and completion tokens, including visual subcalls;
-- tool counts, frames viewed, and visual time intervals;
-- the exact system prompt and initial workspace context.
-
-`summary.json` reports accuracy over the requested question set, missing and
-invalid predictions, average online latency, token usage, and frame usage.
-Video-MME v2 summaries also include its official grouped nonlinear metric.
+See the [evaluation guide](docs/evaluation.md) for data layout, resuming runs,
+and metric definitions.
 
 ## Source layout
 
@@ -192,13 +181,10 @@ src/videofs/
 ├── agent.py                  # main tool-calling loop and trace recording
 ├── builder.py                # video-to-workspace materialization
 ├── clients.py                # Chat Completions and Responses protocols
-├── prompts.py                # mainline XML prompts
-├── tools/                    # text, visual, and note tools
+├── prompts.py                # agent prompts
+├── tools/                    # workspace and video tools
 └── evaluation/               # Video-MME v2 and LVBench adapters
 ```
-
-The original experiment repository remains separate and is not required by this
-package.
 
 ## Citation
 
