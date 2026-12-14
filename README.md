@@ -1,4 +1,23 @@
-# VideoFS
+<div align="center">
+<h1> VideoFS: Agentic Long-Form Video Understanding via File-System Workspaces (AAAI 2027) </h1>
+
+<a href="https://arxiv.org/abs/2612.12509"><img src="https://img.shields.io/badge/arXiv-2612.12509-red"></a>
+<a href="https://github.com/zhaozetong/videofs"><img src="https://img.shields.io/badge/Github-Project page-blue" alt="Project Page"></a>
+
+
+**Zetong Zhao**<sup>1</sup>, **Pengyu Wang**<sup>1</sup>, **Benfeng Xu**<sup>3</sup>, **Shaohan Wang**<sup>1</sup>, **Zheren Fu**<sup>1,*</sup>, **Licheng Zhang**<sup>2</sup>
+
+<sup>1</sup> University of Science and Technology of China &nbsp;&nbsp;  
+<sup>2</sup> Institute of Automation  
+<sup>3</sup> Metastone Technology
+
+</div>
+
+
+
+
+
+# Abstract
 
 VideoFS turns a long video into a question-independent plain-text workspace and
 lets a multimodal language-model agent investigate that workspace with ordinary
