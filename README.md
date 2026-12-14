@@ -28,7 +28,23 @@ This repository contains only the mainline method. It does not include retrieval
 ablations, shell access, SAM, experimental workspace layouts, or historical
 provider adapters.
 
+<p align="center">
+  <a href="docs/figures/motivation.png">
+    <img src="docs/figures/motivation.png" width="500" alt="Figure 1. Motivation">
+  </a>
+  <br>
+  <strong>Figure 1. Motivation</strong>
+</p>
+
 ## Method
+
+<p align="center">
+  <a href="docs/figures/framework.png">
+    <img src="docs/figures/framework.png" width="100%" alt="Figure 2. VideoFS Framework">
+  </a>
+  <br>
+  <strong>Figure 2. VideoFS Framework</strong>
+</p>
 
 The offline stage samples each one-minute segment uniformly, generates a visual
 caption, and writes the result into a searchable directory:
