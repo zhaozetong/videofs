@@ -35,6 +35,11 @@ follows timestamps back to the original frames to verify visual details.
 
 ## Method
 
+VideoFS operates in two stages. **Offline**, it builds one workspace per
+video that the agent reuses across questions. **Online**, the agent searches
+the captions and follows timestamps to verify details in the original frames
+when needed.
+
 <p align="center">
   <a href="docs/figures/framework.png">
     <img src="docs/figures/framework.png" width="100%" alt="Figure 2. VideoFS Framework">
@@ -45,10 +50,9 @@ follows timestamps back to the original frames to verify visual details.
 
 ### Offline workspace construction
 
-VideoFS builds one workspace per video and reuses it across questions.
-It samples frames uniformly across the video to create an overview, then
-generates a caption for each one-minute segment. Filenames identify time
-ranges, and timestamps within each file point to specific moments.
+VideoFS samples frames uniformly across the video to create `overview.txt`,
+then generates a caption for each one-minute segment. Each caption filename
+identifies a time range, and timestamps within the file mark specific moments.
 
 ```text
 workspace/<video-id>/
@@ -65,10 +69,7 @@ workspace/<video-id>/
 
 ### Online evidence search
 
-For each question, the agent decides what to search for, which files to read,
-and when to inspect the video. In Figure 2, the agent finds a caption about
-Jerry grabbing the cheese in `caption/17m00s-18m00s.txt` and checks the frames
-around `17:24`.
+The agent can combine file operations and visual tools across multiple rounds.
 
 | Tool | Purpose |
 | --- | --- |
