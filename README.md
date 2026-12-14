@@ -48,7 +48,7 @@ when needed.
   <strong>Figure 2. VideoFS Framework</strong>
 </p>
 
-### Offline workspace construction
+### (1) Offline workspace construction
 
 VideoFS samples frames uniformly across the video to create `overview.txt`,
 then generates a caption for each one-minute segment. Each caption filename
@@ -67,7 +67,7 @@ workspace/<video-id>/
 └── _cache/                    # per-question cache
 ```
 
-### Online evidence search
+### (2) Online evidence search
 
 The agent can combine file operations and visual tools across multiple rounds.
 
