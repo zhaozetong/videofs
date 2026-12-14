@@ -113,7 +113,7 @@ For an OpenAI Responses-compatible endpoint, add `--protocol responses`.
 
 ## Evaluate
 
-Video-MME v2:
+#### Video-MME v2:
 
 ```bash
 videofs eval-videomme-v2 \
@@ -129,7 +129,7 @@ videofs eval-videomme-v2 \
   --concurrency 4
 ```
 
-LVBench:
+#### LVBench:
 
 ```bash
 videofs eval-lvbench \
@@ -183,6 +183,19 @@ src/videofs/
 
 The original experiment repository remains separate and is not required by this
 package.
+
+## Citation
+
+If you find VideoFS useful for your research, please cite:
+
+```bibtex
+@article{zhao2026videofs,
+  title={VideoFS: Agentic Long-Form Video Understanding via File-System Workspaces},
+  author={Zhao, Zetong and Wang, Pengyu and Xu, Benfeng and Wang, Shaohan and Fu, Zheren and Zhang, Licheng},
+  journal={arXiv preprint arXiv:2612.12509},
+  year={2026}
+}
+```
 
 ## License
 
