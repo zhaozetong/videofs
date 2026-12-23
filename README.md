@@ -1,5 +1,5 @@
 <div align="center">
-<h1> VideoFS: Agentic Long-Form Video Understanding via File-System Workspaces (AAAI 2027) </h1>
+<h1> VideoFS: Agentic Long-Form Video Understanding via File-System Workspaces (AAAI 2027 Oral) </h1>
 
 <a href="https://arxiv.org/abs/2612.12509"><img src="https://img.shields.io/badge/arXiv-2612.12509-red"></a>
 <a href="https://github.com/zhaozetong/videofs"><img src="https://img.shields.io/badge/Github-Project page-blue" alt="Project Page"></a>
